@@ -1,0 +1,164 @@
+/* Genel Sayfa Tasarımı */
+body {
+    background-color: #121212; 
+    color: #ffffff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 40px 20px 0 20px; /* Alttaki padding'i sıfırladık footer oturması için */
+}
+
+/* Galatasaray Sarısı Başlık */
+h1 {
+    color: #FDB912; 
+    font-size: 3rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    text-shadow: 3px 3px 0px #A90432; 
+}
+
+p {
+    color: #bdc3c7;
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+}
+
+/* Galeri Kutusu */
+.galeri {
+    display: flex;
+    justify-content: center;
+    gap: 25px;            
+    flex-wrap: wrap;      
+    max-width: 1400px;    
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Küçük Resimlerin Stili */
+.galeri img {
+    width: 300px;         
+    height: 450px;        
+    object-fit: cover;    
+    border-radius: 14px;  
+    border: 2px solid #A90432; 
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6); 
+    transition: all 0.3s ease; 
+    cursor: pointer;
+}
+
+.galeri img:hover {
+    transform: translateY(-8px) scale(1.04); 
+    border-color: #FDB912; 
+    box-shadow: 0 12px 25px rgba(253, 185, 18, 0.5); 
+}
+
+/* TAM EKRAN ÖNİZLEME (MODAL) ALANI */
+.modalContainer {
+    display: none; 
+    position: fixed; 
+    z-index: 9999; 
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.95); 
+    justify-content: center; 
+    align-items: center;     
+}
+
+.modalIcerik {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px; 
+    max-width: 90%;
+}
+
+.modalResmi {
+    max-width: 100%;
+    max-height: 80vh; 
+    border-radius: 16px;
+    border: 3px solid #FDB912; 
+    box-shadow: 0 0 35px rgba(169, 4, 50, 0.7); 
+    animation: resimBuyuyerekGelsin 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* İNDİRME BUTONU STİLİ */
+.indirButonuStili {
+    background-color: #FDB912; 
+    color: #121212;
+    text-decoration: none;
+    padding: 14px 35px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 30px;
+    border: 2px solid #A90432; 
+    box-shadow: 0 5px 15px rgba(253, 185, 18, 0.4);
+    transition: all 0.2s ease;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.indirButonuStili:hover {
+    background-color: #A90432; 
+    color: #ffffff;            
+    transform: scale(1.05);     
+    box-shadow: 0 8px 25px rgba(169, 4, 50, 0.6);
+}
+
+/* Kapatma Butonu */
+.kapatButonu {
+    position: absolute;
+    top: 25px;
+    right: 40px;
+    color: #ffffff;
+    font-size: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.kapatButonu:hover {
+    color: #A90432; 
+    transform: scale(1.2) rotate(90deg); 
+}
+
+/* 🌟 YENİ: KARİZMATİK FOOTER TASARIMI 🌟 */
+footer {
+    margin-top: 80px;
+    padding: 30px 20px;
+    background-color: #1a1a1a; /* Hafif belirgin asil gri-siyah kutu */
+    border-top: 3px solid #A90432; /* Üstten aslan kırmızısı çizgi */
+    border-bottom: 3px solid #FDB912; /* En alttan aslan sarısı şerit */
+}
+
+.footerMarz {
+    font-style: italic;
+    color: #a4b0be;
+    font-size: 1.1rem;
+    margin: 0 0 10px 0;
+    letter-spacing: 0.5px;
+}
+
+.footerImza {
+    font-size: 0.95rem;
+    color: #747d8c;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+/* İmzadaki isminin parlaması */
+.footerImza span {
+    color: #FDB912; 
+    font-weight: bold;
+    text-shadow: 1px 1px 0px #A90432; /* İsminin arkasında kırmızı gölge */
+}
+
+@keyframes resimBuyuyerekGelsin {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}

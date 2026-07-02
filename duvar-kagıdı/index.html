@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Şampiyon Galatasaray Duvar Kağıtları</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <h1>Şampiyon Galatasaray Duvar Kağıtları</h1>
+    <p>Senin seçtiğin en kaliteli 12 ultra lüks Galatasaray görseli.</p>
+
+    <div class="galeri" id="galeriKutusu"></div>
+
+    <div id="resimModal" class="modalContainer">
+        <span class="kapatButonu">&times;</span>
+        
+        <div class="modalIcerik">
+            <img class="modalResmi" id="tamEkranResim">
+            <a id="indirButonu" href="#" download class="indirButonuStili">Duvar Kağıdını İndir</a>
+        </div>
+    </div>
+
+    <footer>
+        <p class="footerMarz">"Adanmış hayatların umudu, şereftir seni sevmek!"</p>
+        <p class="footerImza">Designed by <span>Furkan</span> &copy; 2026</p>
+    </footer>
+
+    <script>
+        var galeri = document.getElementById('galeriKutusu');
+        var modal = document.getElementById('resimModal');
+        var tamEkranResim = document.getElementById('tamEkranResim');
+        var indirButonu = document.getElementById('indirButonu');
+        var kapatButonu = document.querySelector('.kapatButonu');
+        
+        for (var i = 1; i <= 12; i++) {
+            var yeniResim = document.createElement('img');
+            yeniResim.src = "resim" + i + ".jpg"; 
+            yeniResim.alt = "Galatasaray_Duvar_Kagidi_" + i;
+            
+            yeniResim.addEventListener('click', function() {
+                modal.style.display = "flex"; 
+                tamEkranResim.src = this.src; 
+                
+                indirButonu.href = this.src;
+                indirButonu.download = this.alt + ".jpg"; 
+            });
+            
+            galeri.appendChild(yeniResim);
+        }
+
+        kapatButonu.addEventListener('click', function() {
+            modal.style.display = "none";
+        });
+
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.style.display = "none";
+            }
+        });
+    </script>
+
+</body>
+</html>
